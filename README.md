@@ -2,6 +2,10 @@
 
 <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License"> <img src="https://img.shields.io/badge/rust-1.88%2B-orange.svg" alt="Rust 1.88+"> <img src="https://img.shields.io/badge/platforms-linux%20%7C%20macOS-lightgrey.svg" alt="Platforms"> <a href="https://codecov.io/gh/clabby/bcmalloc"><img src="https://codecov.io/gh/clabby/bcmalloc/graph/badge.svg" alt="Coverage"></a>
 
+> [!IMPORTANT]
+>
+> `bcmalloc` is now maintained by [Commonware](https://github.com/commonwarexyz/monorepo). See [`commonware-allocator`](https://github.com/commonwarexyz/monorepo/tree/main/allocator/src/bcmalloc).
+
 bcmalloc is a global allocator for Rust programs that run for a long time on many threads. It reserves its address space once, at a size you choose, and never grows past it, so the program's memory has a hard ceiling, while the pages inside are only backed as they are used and go back to the operating system when they fall idle. Each thread allocates and frees through its own heap without atomic instructions, and blocks freed on another thread go home in batches, one compare-and-swap per batch. It is faster than mimalloc, jemalloc and snmalloc on [mimalloc-bench](https://github.com/daanx/mimalloc-bench) and on the held-out Rust programs on Linux, and on mimalloc-bench it holds about two thirds of mimalloc's peak memory. A program that wants its memory resident for its whole run can back or pin the whole region before its first allocation with [`Commit::Populate`](https://docs.rs/bcmalloc/latest/bcmalloc/enum.Commit.html#variant.Populate) or [`Commit::Lock`](https://docs.rs/bcmalloc/latest/bcmalloc/enum.Commit.html#variant.Lock). [DESIGN.md](https://github.com/clabby/bcmalloc/blob/main/DESIGN.md) explains how it works, and [BENCHMARKS.md](https://github.com/clabby/bcmalloc/blob/main/BENCHMARKS.md) has every measurement.
 
 Declare it as the global allocator, and the region is reserved the first time anything allocates.
